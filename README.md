@@ -8,9 +8,10 @@ Codes and data to reproduce the results and figures in the preprint published in
 
 ## identifiability/ (Structural identifiability)
 
-1. To run the codes working with GenSSI 2.0 software toolbox (https://github.com/genssi-developer/GenSSI): Copy and paste the folders to the folder "Example" under "GENSSI-master". then, type runExample('CAF_TARGET_Model_1_high_med_low') for Model (1), runExample('CAF_TARGET_Model_5_high_med_low') for Model (5) in the manuscript to perform structural identifiability analysis. Results are stored in the folder run1 and presented in the Appendix.
+1. To run the codes working with GenSSI 2.0 software toolbox (https://github.com/genssi-developer/GenSSI): Copy and paste the folders to the folder "Example" under "GENSSI-master". then, type runExample('CAF_TARGET_Model_1_high_med_low') for Model (1), runExample('CAF_TARGET_Model_5_high_med_low') for Model (5)
+in the manuscript to perform structural identifiability analysis. Results are stored in the folder run1 and presented in the Appendix.
    
-2. To run the codes working with Julia. Run the code CAF_TARGET_Model_1_high_med_low.jl for Model (1). Results are presented in the Appendix.
+3. To run the codes working with Julia. Run the code CAF_TARGET_Model_1_high_med_low.jl for Model (1). Results are presented in the Appendix.
 
 ## Monolix_after_Dec2025/ (Parameter estimation)
   Monolix 2024R1 has been used for model calibration (https://monolixsuite.slp-software.com/getting-started/2024R1/download). Model_MCF7_wo_CAF2_high_med_low.txt and Data_MCF7_wo_CAF2_high_med_low_v2.txt, Model_MCF7_with_CAF2_high_med_low.txt and Data_MCF7_with_CAF2_high_med_low.txt must be uploaded for model 1 and 5, respectively. Adjust the parameter intervals and decide the fixed and random effects. Then, run the code.
