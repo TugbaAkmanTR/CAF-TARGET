@@ -2,7 +2,7 @@
 * GENERATING SERIES Approach for Structural Identifiability Analysis *
 **********************************************************************
 
-Model name:     CAF2_wo_CAF_with_denom_v2
+Model name:     Model_1_high_med_low
 Matlab version: 24.2.0.2923080 (R2024b) Update 6
 Computer:       PCWIN64
 Options:
@@ -11,7 +11,7 @@ Options:
                  noRank: 0
             closeFigure: 1
                   store: 1
-    problem_folder_path: 'G:\Drive'ım\Preprint\CAFs\identifiability\GenSSI-master\Examples\CAF2_wo_CAF_with_denom_v2\run1'
+    problem_folder_path: 'G:\Drive'ım\Preprint\CAFs\identifiability\GenSSI-master\Examples\Model_1_high_med_low\run1'
 
 **************
 * INPUT DATA *
