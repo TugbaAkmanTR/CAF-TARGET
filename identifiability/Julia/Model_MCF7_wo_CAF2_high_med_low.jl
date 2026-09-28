@@ -12,11 +12,10 @@ ode = @ODEmodel(
     x11'(t) = -0.0125*x11(t) + db*u3(t)*x10(t) - 0.0417*x11(t),
     y1(t) = x1(t),
     y2(t) = x2(t),
-    y3(t) = x5(t),
-    y4(t) = x8(t),
+    y3(t) = x6(t),
+    y4(t) = x10(t),
 )
                        
 
 
-println(assess_identifiability(ode,known_ic=[x1,x4,x7]))
-#println(assess_identifiability(ode,known_ic=[x1,x2,x3,x4,x5,x6,x7,x8,x9]))
+println(assess_identifiability(ode,known_ic=[x1,x5,x9]))
