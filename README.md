@@ -9,7 +9,7 @@ Codes and data to reproduce the results and figures in the preprint published in
 ## identifiability/ (Structural identifiability)
 
 1. To run the codes working with GenSSI 2.0 software toolbox (https://github.com/genssi-developer/GenSSI):
-      Copy and paste the folders to the folder "Example" under "GENSSI-master". Then, type runExample('CAF_TARGET_Model_1_high_med_low') for Model (1), runExample('CAF_TARGET_Model_5_high_med_low') for Model (5) in the manuscript to perform structural identifiability analysis in MATLAB. Results are stored in the folder run1 and presented in the Appendix.
+      Copy and paste the folders to the folder "Example" under "GENSSI-master". Then, type runExample('CAF_TARGET_Model_1_high_med_low') for Model (1), runExample('CAF_TARGET_Model_5_high_med_low') for Model (5) in the manuscript to perform structural identifiability analysis in MATLAB, and press Enter. Results are stored in the folder run1 and presented in the Appendix.
    
 3. To run the codes working with Julia:
       Run the code CAF_TARGET_Model_1_high_med_low.jl for Model (1). Results are presented in the Appendix.
