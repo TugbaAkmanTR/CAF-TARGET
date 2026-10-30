@@ -20,7 +20,7 @@ Codes and data to reproduce the results and figures in the preprint published in
 ## Boxplots/ (Boxplots)
   Boxplots for conditional mean/mode results per individual (with/wo CAFs) can be reproduced by running the R file. The Word files (contain the parameter values) should be saved in the same directory as the R code.
 
-## OptimalTreatment/ (Optimal control problem)
+## Treatment/ (Constant treatment & an optimal control problem)
   For both constant and optimal treatment for three different E2 levels, main_OCP_xxx.m must be run.
 
   D, E and F refer to high, low and medium dose of E2.
