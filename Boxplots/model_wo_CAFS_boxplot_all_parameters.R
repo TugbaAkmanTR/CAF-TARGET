@@ -1,59 +1,44 @@
 set.seed(43)
 
-#Data for the model without CAFs
-data_wo_CAF <- matrix(c(
-  111,	0.046,	0.00002,	0.0064,	0.011,	0.00013,	0.000000000037,
-  112,	0.039,	0.00001,	0.0064,	0.011,	0.00013,	0.000000000037,
-  113,	0.052,	0.000015,	0.0064,	0.011,	0.00013,	0.000000000037,
-  114,	0.042,	0.00001,	0.0064,	0.011,	0.00013,	0.000000000037,
-  115,	0.038,	0.000022,	0.0064,	0.011,	0.00013,	0.000000000037,
-  121,	0.036,	0.00017,	0.0064,	0.01,	0.00013,	0.000000000037,
-  122,	0.029,	0.000038,	0.0064,	0.01,	0.00013,	0.000000000037,
-  123,	0.035,	0.000045,	0.0064,	0.01,	0.00013,	0.000000000037,
-  124,	0.032,	0.000094,	0.0064,	0.0099,	0.00013,	0.000000000037,
-  125,	0.024,	0.000009,	0.0064,	0.011,	0.00013,	0.000000000037,
-  131,	0.065,	0.000035,	0.0064,	0.011,	0.00013,	0.000000000037,
-  132,	0.051,	0.000057,	0.0064,	0.011,	0.00013,	0.000000000037,
-  133,	0.032,	0.000039,	0.0064,	0.011,	0.00013,	0.000000000037,
-  134,	0.056,	0.000046,	0.0064,	0.011,	0.00013,	0.000000000037,
-  135,	0.052,	0.000057,	0.0064,	0.01,	0.00013,	0.000000000037
-), nrow = 15, ncol = 7, byrow = TRUE)
+#Change the path 
+#Choose the data file so that the word file 
+#and the R code are in the same folder
+setwd(dirname(file.choose()))
 
-colnames(data_wo_CAF) <- c("ID",	"k1_hat","alpha1","beta","db","ER0","E2ER0")
-data_mean=colMeans(data_wo_CAF)
-
-#Rename IDs for the data based on E2 level
-data_wo_CAF_v2 <- matrix(c(
-  "L",	0.046,	0.00002,	0.0064,	0.011,	0.00013,	0.000000000037,
-  "L",	0.039,	0.00001,	0.0064,	0.011,	0.00013,	0.000000000037,
-  "L",	0.052,	0.000015,	0.0064,	0.011,	0.00013,	0.000000000037,
-  "L",	0.042,	0.00001,	0.0064,	0.011,	0.00013,	0.000000000037,
-  "L",	0.038,	0.000022,	0.0064,	0.011,	0.00013,	0.000000000037,
-  "M",	0.036,	0.00017,	0.0064,	0.01,	0.00013,	0.000000000037,
-  "M",	0.029,	0.000038,	0.0064,	0.01,	0.00013,	0.000000000037,
-  "M",	0.035,	0.000045,	0.0064,	0.01,	0.00013,	0.000000000037,
-  "M",	0.032,	0.000094,	0.0064,	0.0099,	0.00013,	0.000000000037,
-  "M",	0.024,	0.000009,	0.0064,	0.011,	0.00013,	0.000000000037,
-  "H",	0.065,	0.000035,	0.0064,	0.011,	0.00013,	0.000000000037,
-  "H",	0.051,	0.000057,	0.0064,	0.011,	0.00013,	0.000000000037,
-  "H",	0.032,	0.000039,	0.0064,	0.011,	0.00013,	0.000000000037,
-  "H",	0.056,	0.000046,	0.0064,	0.011,	0.00013,	0.000000000037,
-  "H", 0.052,	0.000057,	0.0064,	0.01,	0.00013,	0.000000000037
-), nrow = 15, ncol = 7, byrow = TRUE)
+#Install & call
+#install.packages("docxtractr")
+library(docxtractr)
+#library(officer)
 
 
-df <- as.data.frame(data_wo_CAF_v2, stringsAsFactors = FALSE)
+#############################################################
+#############################################################
+###################### Parameters without CAFs ##############
+#############################################################
+# Read the Word file using docxtractr
+doc <- docxtractr::read_docx("mode_parameters_wo_CAF.docx")
 
+# Extract the table
+df <- docxtractr::docx_extract_tbl(doc)
+
+#Rename the columns
 colnames(df) <- c("E2", 
                   "k1_hat","alpha1","beta","db","ER0","E2ER0")
 
+#Specify the type of data in each column
 numeric_cols <- c("k1_hat","alpha1","beta","db","ER0","E2ER0")
 df[numeric_cols] <- lapply(df[numeric_cols], as.numeric)
 
-# Convert treatment to factor
-df$E2 <- factor(df$E2, levels = c("H", "M", "L"),
-                       labels = c("H", "M", "L"))
+#Categorize wrt E2 level
+df$E2 <- rep(c("L", "M", "H"), each = 5)
 
+#Mean of the numeric values
+colMeans(df[sapply(df, is.numeric)], na.rm = TRUE)
+
+#Print
+head(df)
+
+# Plot
 library(tidyr)
 
 df_long <- pivot_longer(
@@ -68,46 +53,38 @@ library(ggplot2)
 ggplot(df_long, aes(x = E2, y = value, fill = E2)) +
   geom_boxplot() +
   facet_wrap(~ parameter, scales = "free_y") +
-  labs(title = "Parameter Distributions by E2 supply",
+  labs(title = "Conditional mode results per individual (without CAFs)",
        x = "E2",
        y = "Value") +
   theme_bw()
+ 
 
-### Implement for k1hat and alpha1 #################
-data_wo_CAF_v2 <- matrix(c(
-  "L",	0.046,	0.00002,	0.0064,	0.011,	0.00013,	0.000000000037,
-  "L",	0.039,	0.00001,	0.0064,	0.011,	0.00013,	0.000000000037,
-  "L",	0.052,	0.000015,	0.0064,	0.011,	0.00013,	0.000000000037,
-  "L",	0.042,	0.00001,	0.0064,	0.011,	0.00013,	0.000000000037,
-  "L",	0.038,	0.000022,	0.0064,	0.011,	0.00013,	0.000000000037,
-  "M",	0.036,	0.00017,	0.0064,	0.01,	0.00013,	0.000000000037,
-  "M",	0.029,	0.000038,	0.0064,	0.01,	0.00013,	0.000000000037,
-  "M",	0.035,	0.000045,	0.0064,	0.01,	0.00013,	0.000000000037,
-  "M",	0.032,	0.000094,	0.0064,	0.0099,	0.00013,	0.000000000037,
-  "M",	0.024,	0.000009,	0.0064,	0.011,	0.00013,	0.000000000037,
-  "H",	0.065,	0.000035,	0.0064,	0.011,	0.00013,	0.000000000037,
-  "H",	0.051,	0.000057,	0.0064,	0.011,	0.00013,	0.000000000037,
-  "H",	0.032,	0.000039,	0.0064,	0.011,	0.00013,	0.000000000037,
-  "H",	0.056,	0.000046,	0.0064,	0.011,	0.00013,	0.000000000037,
-  "H", 0.052,	0.000057,	0.0064,	0.01,	0.00013,	0.000000000037
-), nrow = 15, ncol = 7, byrow = TRUE)
+#############################################################
+# Read the Word file using docxtractr
+doc3 <- docxtractr::read_docx("mean_parameters_wo_CAF.docx")
 
-df <- as.data.frame(data_wo_CAF_v2[,1:3], stringsAsFactors = FALSE)
+# Extract the table
+df3 <- docxtractr::docx_extract_tbl(doc3)
 
-colnames(df) <- c("E2", 
-                  "k1hat","alpha1")
+#Rename the columns
+colnames(df3) <- c("E2", 
+                  "k1_hat","alpha1","beta","db","ER0","E2ER0")
 
-numeric_cols <- c("k1hat","alpha1")
-df[numeric_cols] <- lapply(df[numeric_cols], as.numeric)
+#Specify the type of data in each column
+numeric_cols <- c("k1_hat","alpha1","beta","db","ER0","E2ER0")
+df3[numeric_cols] <- lapply(df3[numeric_cols], as.numeric)
 
-# Convert treatment to factor
-df$E2 <- factor(df$E2, levels = c("H", "M", "L"),
-                labels = c("H", "M", "L"))
+#Categorize wrt E2 level
+df3$E2 <- rep(c("L", "M", "H"), each = 5)
 
+#Print
+head(df3)
+
+# Plot
 library(tidyr)
 
-df_long <- pivot_longer(
-  df,
+df3_long <- pivot_longer(
+  df3,
   cols = -E2,
   names_to = "parameter",
   values_to = "value"
@@ -115,58 +92,23 @@ df_long <- pivot_longer(
 
 library(ggplot2)
 
-ggplot(df_long, aes(x = E2, y = value, fill = E2)) +
+ggplot(df3_long, aes(x = E2, y = value, fill = E2)) +
   geom_boxplot() +
   facet_wrap(~ parameter, scales = "free_y") +
-  labs(title = "Parameter Distributions by E2 supply",
+  labs(title = "Conditional mean results per individual (without CAFs)",
        x = "E2",
        y = "Value") +
   theme_bw()
 
-################
-#Data for the model with CAFs
+#############################################################
+#############################################################
+###################### Parameters with CAFs #################
+#############################################################
+# Read the Word file using docxtractr
+doc2 <- docxtractr::read_docx("mean_parameters_with_CAF.docx")
 
-data_with_CAF <- matrix(c(
-211,	0.24,	20.82,	8.83,	0.00000059,
-212,	0.18,	21.49,	1.7,	0.00000067,
-213,	0.35,	19.59,	24.42,	0.00000059,
-214,	0.19,	21.72,	11.6,	0.0000006,
-215,	0.31,	20.44,	105.33,	0.00000059,
-221,	0.12,	23.69,	15.48,	0.000000073,
-222,	0.15,	23.08,	31.18,	139.2,
-223,	0.13,	23.14,	36.65,	0.00000059,
-224,	0.27,	19.86,	14.65,	105.03,
-225,	0.12,	23.71,	15.28,	0.00000059,
-231,	0.22,	21.62,	544.83,	0.00000059,
-232,	0.11,	24.38,	165.23,	0.00000064,
-233,	0.27,	20.64,	241.3,	0.00000059,
-234,	0.18,	22.26,	1.19,	0.000000051,
-235,	0.23,	21.18,	173.6,	0.00000058
-), nrow = 15, ncol = 5, byrow = TRUE)
-
-colnames(data_with_CAF) <- c("E2", "k2", "alpha2", "d3", "alpha3")
-data_mean=colMeans(data_with_CAF)
-
-#Rename IDs for the data based on E2 level
-data_with_CAF <- matrix(c(
-  "L",	0.24,	20.82,	8.83,	0.00000059,
-  "L",	0.18,	21.49,	1.7,	0.00000067,
-  "L",	0.35,	19.59,	24.42,	0.00000059,
-  "L",	0.19,	21.72,	11.6,	0.0000006,
-  "L",	0.31,	20.44,	105.33,	0.00000059,
-  "M",	0.12,	23.69,	15.48,	0.000000073,
-  "M",	0.15,	23.08,	31.18,	139.2,
-  "M",	0.13,	23.14,	36.65,	0.00000059,
-  "M",	0.27,	19.86,	14.65,	105.03,
-  "M",	0.12,	23.71,	15.28,	0.00000059,
-  "H",	0.22,	21.62,	544.83,	0.00000059,
-  "H",	0.11,	24.38,	165.23,	0.00000064,
-  "H",	0.27,	20.64,	241.3,	0.00000059,
-  "H",	0.18,	22.26,	1.19,	0.000000051,
-  "H",	0.23,	21.18,	173.6,	0.00000058
-), nrow = 15, ncol = 5, byrow = TRUE)
-
-df2 <- as.data.frame(data_with_CAF, stringsAsFactors = FALSE)
+# Extract the table
+df2 <- docxtractr::docx_extract_tbl(doc2)
 
 colnames(df2) <- c("E2", 
                   "k2", "alpha2", "d3", "alpha3")
@@ -174,13 +116,15 @@ colnames(df2) <- c("E2",
 numeric_cols <- c("k2", "alpha2", "d3", "alpha3")
 df2[numeric_cols] <- lapply(df2[numeric_cols], as.numeric)
 
-# Convert treatment to factor
-df2$E2 <- factor(df2$E2, levels = c("H", "M", "L"),
-                labels = c("H", "M", "L"))
+#Categorize wrt E2 level
+df2$E2 <- rep(c("L", "M", "H"), each = 5)
+
+#Mean of the numeric values
+colMeans(df2[sapply(df2, is.numeric)], na.rm = TRUE)
 
 library(tidyr)
 
-df2_long <- pivot_longer(
+  df2 <- pivot_longer(
   df2,
   cols = -E2,
   names_to = "parameter",
@@ -189,10 +133,49 @@ df2_long <- pivot_longer(
 
 library(ggplot2)
 
-ggplot(df2_long, aes(x = E2, y = value, fill = E2)) +
+ggplot(df2, aes(x = E2, y = value, fill = E2)) +
   geom_boxplot() +
   facet_wrap(~ parameter, scales = "free_y") +
-  labs(title = "Parameter Distributions by E2 supply",
+  labs(title = "Conditional mean results per individual (with CAFs)",
+       x = "E2",
+       y = "Value") +
+  theme_bw()
+
+###############################################################
+# Read the Word file using docxtractr
+doc4 <- docxtractr::read_docx("mode_parameters_with_CAF.docx")
+
+# Extract the table
+df4 <- docxtractr::docx_extract_tbl(doc4)
+
+colnames(df4) <- c("E2", 
+                   "k2", "alpha2", "d3", "alpha3")
+
+numeric_cols <- c("k2", "alpha2", "d3", "alpha3")
+df4[numeric_cols] <- lapply(df4[numeric_cols], as.numeric)
+
+#Mean of the numeric values
+colMeans(df4[sapply(df4, is.numeric)], na.rm = TRUE)
+
+
+#Categorize wrt E2 level
+df4$E2 <- rep(c("L", "M", "H"), each = 5)
+
+library(tidyr)
+
+df4 <- pivot_longer(
+  df4,
+  cols = -E2,
+  names_to = "parameter",
+  values_to = "value"
+)
+
+library(ggplot2)
+
+ggplot(df4, aes(x = E2, y = value, fill = E2)) +
+  geom_boxplot() +
+  facet_wrap(~ parameter, scales = "free_y") +
+  labs(title = "Conditional mode results per individual (with CAFs)",
        x = "E2",
        y = "Value") +
   theme_bw()
