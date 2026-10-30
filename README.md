@@ -15,14 +15,15 @@ Codes and data to reproduce the results and figures in the preprint published in
       Run the code CAF_TARGET_Model_1_high_med_low.jl for Model (1). Results are presented in the Appendix.
 
 ## Monolix_after_Dec2025/ (Parameter estimation)
-  Monolix 2024R1 has been used for model calibration (https://monolixsuite.slp-software.com/getting-started/2024R1/download). Model_MCF7_wo_CAF2_high_med_low.txt and Data_MCF7_wo_CAF2_high_med_low_v2.txt, Model_MCF7_with_CAF2_high_med_low.txt and Data_MCF7_with_CAF2_high_med_low.txt must be uploaded for model 1 and 5, respectively. Adjust the parameter intervals and decide the fixed and random effects. Then, run the code.
+  Monolix 2024R1 has been used for model calibration (https://monolixsuite.slp-software.com/getting-started/2024R1/download). Model_MCF7_wo_CAF2_high_med_low.txt and Data_MCF7_wo_CAF2_high_med_low_v2.txt, Model_MCF7_with_CAF2_high_med_low.txt and Data_MCF7_with_CAF2_high_med_low.txt must be uploaded for model 1 and 5, respectively. Adjust the parameter intervals and decide the fixed and random effects. Then, run the code. The parameter values found here are then substituted into the MATLAB code for treatment modelling.
 
 ## Boxplots/ (Boxplots)
   Boxplots can be reproduced by running the R file.
 
 ## OptimalTreatment/ (Optimal control problem)
   For both constant and optimal treatment for three different E2 levels, main_OCP_xxx.m must be run.
-  
+
+  D, E and F refer to high, low and medium dose of E2.
 
 
   
