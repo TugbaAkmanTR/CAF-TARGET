@@ -1,0 +1,5 @@
+parameter,statistics,p-value,test
+k1_hat,0.956651,0.856625,Shapiro-Wilk
+alpha1,0.930741,0.434683,Shapiro-Wilk
+beta_c,0.930807,0.337668,Shapiro-Wilk
+db,0.945173,0.525805,Shapiro-Wilk

@@ -1,0 +1,8 @@
+parameters,shrinkage_mode,shrinkage_mean,shrinkage_condDist
+k1_hat,7.45983,0.114923,-2.48666
+alpha1,38.2823,43.8677,-7.39934
+beta_c,71.965,74.3911,7.83123
+db,66.2779,71.9715,-1.44995
+ER0,nan,nan,nan
+E2ER0,nan,nan,nan
+c,nan,nan,nan

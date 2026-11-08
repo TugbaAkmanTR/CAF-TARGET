@@ -1,0 +1,142 @@
+********************************************************************************
+*                   Model_wo_CAF_high_med_low_with_c.mlxtran                   *
+*                   November 08, 2026 at 11:11:10                              *
+*                   Monolix version : 2024R1                                   *
+********************************************************************************
+
+
+ESTIMATION OF THE POPULATION PARAMETERS ________________________________________
+
+Fixed Effects ----------------------------     se_sa    rse(%)   P2.5_sa  P97.5_sa
+k1_hat_pop   :                      0.0399   0.00385      9.66     0.033    0.0481
+alpha1_pop   :                    9.04e-05  0.000433       479  7.17e-06   0.00114
+beta_c_pop   :                     0.00641     5e-08   0.00078   0.00641   0.00641
+db_pop       :                      0.0163       nan         0       nan       nan
+ER0_pop      :                    2.56e-05       nan         0       nan       nan
+E2ER0_pop    :                    1.51e-07       nan         0       nan       nan
+c_pop        :                        4.18       nan         0       nan       nan
+
+Standard Deviation of the Random Effects -
+omega_k1_hat :                       0.281    0.0567      20.2     0.191     0.413
+omega_alpha1 :                        1.42     0.625      44.1     0.656      3.06
+omega_beta_c :                    3.89e-06  1.76e-06      45.2  1.77e-06  8.52e-06
+omega_db     :                     0.00414    0.0034      82.3   0.00124    0.0139
+
+Error Model Parameters -------------------
+a1           :                        1.06     0.478      45.1     0.484      2.32
+b1           :                       0.466      0.11      23.5     0.299     0.726
+a2           :                    2.22e-16       nan         0       nan       nan
+b2           :                    6.05e-09       nan         0       nan       nan
+a3           :                        1.37     0.304      22.2     0.899      2.08
+b3           :                       0.238    0.0574      24.1     0.151     0.375
+a4           :                       0.617     0.345      55.9     0.244      1.56
+b4           :                       0.628     0.127      20.2     0.427     0.923
+
+Elapsed time (seconds):  2.8e+02
+Exploratory phase iterations:     1000 (Autostop)
+Smoothing phase iterations:        189 (Autostop)
+
+ _______________________________________________________________________________
+
+
+
+ESTIMATION OF THE INDIVIDUAL PARAMETERS ________________________________________
+
+
+Estimation of the individual parameters by Conditional Distribution ------------
+                   min            Q1        median            Q3           max  shrinkage(%)
+k1_hat :        0.0242        0.0323        0.0396        0.0516        0.0638         0.115
+alpha1 :      3.34e-05       7.9e-05      0.000146      0.000231      0.000805          43.9
+beta_c :       0.00641       0.00641       0.00641       0.00641       0.00641          74.4
+db     :        0.0163        0.0163        0.0163        0.0163        0.0164            72
+ER0    :      2.56e-05      2.56e-05      2.56e-05      2.56e-05      2.56e-05           nan
+E2ER0  :      1.51e-07      1.51e-07      1.51e-07      1.51e-07      1.51e-07           nan
+c      :          4.18          4.18          4.18          4.18          4.18           nan
+
+Elapsed time (seconds):      3.1
+Iterations:      121 (Autostop)
+
+ -------------------------------------------------------------------------------
+
+
+Estimation of the individual parameters by Conditional Mode --------------------
+                   min            Q1        median            Q3           max  shrinkage(%)
+k1_hat :         0.024        0.0314        0.0389        0.0493        0.0559          7.46
+alpha1 :      2.16e-05      5.61e-05      7.65e-05      0.000156      0.000561          38.3
+beta_c :       0.00641       0.00641       0.00641       0.00641       0.00641            72
+db     :        0.0163        0.0163        0.0163        0.0163        0.0164          66.3
+ER0    :      2.56e-05      2.56e-05      2.56e-05      2.56e-05      2.56e-05           nan
+E2ER0  :      1.51e-07      1.51e-07      1.51e-07      1.51e-07      1.51e-07           nan
+c      :          4.18          4.18          4.18          4.18          4.18           nan
+
+Elapsed time (seconds):     0.16
+
+ -------------------------------------------------------------------------------
+
+ _______________________________________________________________________________
+
+
+
+ESTIMATION OF THE FISHER INFORMATION MATRIX ____________________________________
+
+
+Estimation of the Fisher information matrix by Stochastic Approximation --------
+
+Correlation Matrix :
+  k1_hat_pop         1
+  alpha1_pop    0.5925         1
+  beta_c_pop  -0.53465  -0.78179         1
+      db_pop       nan       nan       nan       nan
+     ER0_pop       nan       nan       nan       nan       nan
+   E2ER0_pop       nan       nan       nan       nan       nan       nan
+       c_pop       nan       nan       nan       nan       nan       nan       nan
+omega_k1_hat  -0.21666  -0.29539   0.27656       nan       nan       nan       nan         1
+omega_alpha1    0.3592   0.35555  -0.38966       nan       nan       nan       nan  -0.24805         1
+omega_beta_c   0.15797   0.22588  -0.30783       nan       nan       nan       nan -0.092689   0.17381         1
+    omega_db   0.42691   0.61433  -0.80362       nan       nan       nan       nan  -0.23551   0.36784    0.4534         1
+          a1  -0.10461  -0.21427    0.1836       nan       nan       nan       nan  0.058304  -0.02612  -0.10593  -0.15447         1
+          b1  0.098972   0.22766  -0.17668       nan       nan       nan       nan -0.060329  0.014174   0.10372   0.14857  -0.83816         1
+          a2       nan       nan       nan       nan       nan       nan       nan       nan       nan       nan       nan       nan       nan       nan
+          b2       nan       nan       nan       nan       nan       nan       nan       nan       nan       nan       nan       nan       nan       nan       nan
+          a3  -0.22667  -0.31244   0.24988       nan       nan       nan       nan   0.11782  -0.25772 -0.084732  -0.20356  0.057423 -0.059081       nan       nan         1
+          b3   0.11058    0.1651  -0.11434       nan       nan       nan       nan -0.038207    0.1375  0.031056  0.085857 -0.028821  0.030417       nan       nan   -0.7785         1
+          a4   0.13357   0.17264  -0.26213       nan       nan       nan       nan -0.036031  0.044421  0.034568   0.20263 -0.042564  0.039605       nan       nan -0.046797  0.019235         1
+          b4   -0.4227  -0.56238   0.71006       nan       nan       nan       nan   0.19661  -0.32836  -0.14676  -0.55982   0.12291  -0.11707       nan       nan   0.18902 -0.088476  -0.60357         1
+
+WARNING : Impossible to compute the eigen values of the correlation matrix.
+
+Elapsed time (seconds):       34
+Iterations:      200 (Stopped at the maximum number of iterations/Fisher matrix was not correctly estimated)
+
+ -------------------------------------------------------------------------------
+
+ _______________________________________________________________________________
+
+
+
+ESTIMATION OF THE LOG-LIKELIHOOD _______________________________________________
+
+                                                            (is)
+-2 x log-likelihood                       (OFV) :        1640.64
+Akaike Information Criteria               (AIC) :        1678.64
+Corrected Bayesian Information Criteria  (BICc) :        1735.72
+Bayesian Information Criteria             (BIC) :        1692.09
+
+Elapsed time                          (seconds) :           4.04
+CPU time                              (seconds) :           4.00
+MonteCarlo size (is):    10000 (Fixed number of iterations)
+
+
+[Importance Sampling] Standard error        : 6.281
+                      Sampling distribution : T-distribution with 5 degrees of freedom
+
+ _______________________________________________________________________________
+
+DATASET INFORMATION
+Number of individuals: 15
+Number of observations (obsid 1): 85
+Number of observations (obsid 2): 5
+Number of observations (obsid 3): 105
+Number of observations (obsid 4): 80
+Number of doses: 0
+
