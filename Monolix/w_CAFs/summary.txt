@@ -1,0 +1,131 @@
+********************************************************************************
+*                  Model_with_CAF_high_med_low_with_c.mlxtran                  *
+*                  November 08, 2026 at 22:17:53                               *
+*                  Monolix version : 2024R1                                    *
+********************************************************************************
+
+
+ESTIMATION OF THE POPULATION PARAMETERS ________________________________________
+
+Fixed Effects ----------------------------     se_sa    rse(%)   P2.5_sa  P97.5_sa
+k2_pop       :                       0.197     0.251       127    0.0419     0.927
+alpha2_pop   :                        28.9      99.5       344      2.89       289
+d3_pop       :                        21.2      26.7       126      4.54        99
+alpha3_pop   :                     0.00304  2.92e+12  9.61e+16  3.04e-08       303
+
+Standard Deviation of the Random Effects -
+omega_k2     :                       0.498     0.254      51.1      0.21      1.18
+omega_alpha2 :                       0.393     0.464       118    0.0886      1.74
+omega_d3     :                        1.17     0.627      53.7     0.475      2.87
+omega_alpha3 :                        6.42       4.2      65.4      2.28      18.1
+
+Error Model Parameters -------------------
+a1           :                        1.36     0.414      30.5     0.775      2.38
+b1           :                       0.289     0.072      24.9     0.181     0.461
+a2           :                       0.479     0.199      41.5      0.23     0.997
+b2           :                    2.22e-16      9.99   4.5e+18         0  4.14e-11
+a3           :                        1.36     0.245      18.1      0.96      1.92
+b3           :                       0.205    0.0355      17.3     0.147     0.285
+a4           :                       0.847     0.228      26.9     0.512       1.4
+b4           :                       0.365    0.0545      14.9     0.274     0.487
+
+Elapsed time (seconds):      5.4
+Exploratory phase iterations:      169 (Autostop)
+Smoothing phase iterations:        191 (Autostop)
+
+ _______________________________________________________________________________
+
+
+
+ESTIMATION OF THE INDIVIDUAL PARAMETERS ________________________________________
+
+
+Estimation of the individual parameters by Conditional Distribution ------------
+                   min            Q1        median            Q3           max  shrinkage(%)
+k2     :         0.131         0.167         0.217         0.271         0.393          28.9
+alpha2 :          22.6          25.9          31.6          34.4          41.9          53.3
+d3     :          6.72            24          37.1          52.4           146          22.9
+alpha3 :        0.0211         0.129          10.8      3.44e+04      2.33e+06          33.9
+
+Elapsed time (seconds):       15
+Iterations:     1129 (Autostop)
+
+ -------------------------------------------------------------------------------
+
+
+Estimation of the individual parameters by Conditional Mode --------------------
+                   min            Q1        median            Q3           max  shrinkage(%)
+k2     :         0.115         0.156         0.212         0.275          0.39            28
+alpha2 :          22.6          24.6            30          32.9            39          56.2
+d3     :          5.06          20.3            26          50.7           139            24
+alpha3 :       0.00119       0.00217        0.0029       0.00314          92.8          45.9
+
+Elapsed time (seconds):    0.097
+
+ -------------------------------------------------------------------------------
+
+ _______________________________________________________________________________
+
+
+
+ESTIMATION OF THE FISHER INFORMATION MATRIX ____________________________________
+
+
+Estimation of the Fisher information matrix by Stochastic Approximation --------
+
+Correlation Matrix :
+      k2_pop         1
+  alpha2_pop   0.95495         1
+      d3_pop  -0.69512  -0.80433         1
+  alpha3_pop  -0.72591  -0.74337   0.54689         1
+    omega_k2  -0.26698 -0.089747 -0.096446   0.14407         1
+omega_alpha2   0.84441    0.8499  -0.68302  -0.68912  -0.32543         1
+    omega_d3  -0.51446  -0.62635   0.53069   0.44528  -0.29346  -0.42364         1
+omega_alpha3   0.60746    0.5558   -0.3376  -0.80508  -0.33059   0.55471  -0.22445         1
+          a1  -0.22089  -0.23915   0.14808   0.18364 -0.067394  -0.14382   0.29851  -0.11843         1
+          b1   0.21821   0.24351  -0.17214  -0.16844  0.065423   0.15135  -0.32068  0.098009  -0.80558         1
+          a2  -0.15064  -0.17682   0.12165    0.1408 -0.070281  -0.12283    0.2744 -0.076529  0.086342 -0.090365         1
+          b2   0.20908   0.24488  -0.14213   -0.2023    0.1109   0.15929  -0.43509   0.10649  -0.13759   0.14319  -0.65424         1
+          a3  0.043374  0.027882 0.0060376 -0.032584  -0.05634  0.030056-0.0024228  0.030225-0.0071423 0.0057296-0.0031056 0.0058261         1
+          b3  -0.12808  -0.10319  0.044511   0.09513   0.11676  -0.11759  0.038693  -0.11006  0.021358 -0.020272  0.013793 -0.020569   -0.6392         1
+          a4   0.14414   0.15499  -0.10145  -0.13641  0.035833  0.097711  -0.17533  0.086876 -0.063579  0.063576 -0.080569   0.13173 0.0050367 -0.013997         1
+          b4  -0.21201  -0.21129   0.17282   0.17032   0.03835  -0.17601   0.11482  -0.13079  0.047674 -0.047523  0.040432 -0.055127-0.0077573  0.024183  -0.56444         1
+
+                               min       max   max/min
+Eigen values           :     0.019       5.3   2.8e+02
+
+Elapsed time (seconds):      1.4
+Iterations:       78 (Autostop)
+
+ -------------------------------------------------------------------------------
+
+ _______________________________________________________________________________
+
+
+
+ESTIMATION OF THE LOG-LIKELIHOOD _______________________________________________
+
+                                                            (is)
+-2 x log-likelihood                       (OFV) :        1762.04
+Akaike Information Criteria               (AIC) :        1794.04
+Corrected Bayesian Information Criteria  (BICc) :        1840.27
+Bayesian Information Criteria             (BIC) :        1805.37
+
+Elapsed time                          (seconds) :           3.23
+CPU time                              (seconds) :           3.00
+MonteCarlo size (is):    10000 (Fixed number of iterations)
+
+
+[Importance Sampling] Standard error        : 0.120
+                      Sampling distribution : T-distribution with 5 degrees of freedom
+
+ _______________________________________________________________________________
+
+DATASET INFORMATION
+Number of individuals: 15
+Number of observations (obsid 1): 85
+Number of observations (obsid 2): 5
+Number of observations (obsid 3): 105
+Number of observations (obsid 4): 80
+Number of doses: 0
+

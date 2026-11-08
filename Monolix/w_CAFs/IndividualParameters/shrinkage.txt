@@ -1,0 +1,5 @@
+parameters,shrinkage_mode,shrinkage_mean,shrinkage_condDist
+k2,28.0179,28.864,-2.90715
+alpha2,56.214,53.3413,-7.12285
+d3,23.9732,22.8995,-1.37989
+alpha3,45.9279,33.8757,-8.96197
