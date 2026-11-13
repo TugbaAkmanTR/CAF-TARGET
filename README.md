@@ -18,7 +18,10 @@ Codes and data to reproduce the results and figures in the preprint published in
   Model_wo_CAF_high_med_low_with_c.mlxtran and Model_with_CAF_high_med_low_with_c.mlxtran are the setup files to run the codes in Monolix. Calibration is performed in two steps: First, Model_wo_CAF_high_med_low_with_c.mlxtran is run to obtain the parameter values of  k1_hat, alpha1, beta_c, db, ER0, E2ER0,c in model without CAFs. Average of the conditional modes per individual are obtained and substituted into the model with CAFs. Second, Model_with_CAF_high_med_low_with_c.mlxtran is run to obtain the values of k2, alpha2, d3, alpha3. Then, average of the conditional modes per individual are computed. 
   
   The parameter values found via Monolix are then substituted into the MATLAB code (get_parameters.m) for treatment modelling.
-
+  
+## Sensitivityanalysis/ (Sensitivity Analysis)
+  Global sensitivity analysis is performed. The code main.m must be run.
+  
 ## Boxplots/ (Boxplots)
   Boxplots for conditional mean/mode results per individual (with/wo CAFs) can be reproduced by running the R file. The Word files (contain the parameter values) should be saved in the same directory as the R code.
 
