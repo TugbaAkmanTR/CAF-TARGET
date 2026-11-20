@@ -20,10 +20,10 @@ Codes and data to reproduce the results and figures in the preprint published in
   The parameter values found via Monolix are then substituted into the MATLAB code (get_parameters.m) for treatment modelling.
   
 ## Sensitivityanalysis/ (Sensitivity Analysis)
-  Global sensitivity analysis is performed. The code main.m must be run.
+  Global sensitivity analysis is performed to produce the figure in the manuscript.
   
 ## Boxplots/ (Boxplots)
-  Boxplots for conditional mean/mode results per individual (with/wo CAFs) can be reproduced by running the R file. The Word files (contain the parameter values) should be saved in the same directory as the R code.
+  Boxplots for conditional mean/mode results per individual (with/wo CAFs) in the Appendix can be reproduced by running the R file. The Word files (contain the parameter values) should be saved in the same directory as the R code.
 
 ## Treatment/ (Constant treatment & an optimal control problem)
   Codes for the figures in Sec.3 in the manuscript are provided.
