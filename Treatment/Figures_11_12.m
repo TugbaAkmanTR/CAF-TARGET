@@ -710,7 +710,7 @@ for jjj=1:1
     ylabel('u_1(t), u_3(t)')
     xlim([24,tf])
     ylim([0,1])
-    sgtitle('Low dose of E2 - Control functions - u_1(t) (circle), u_2(t) (diamond) , u_3(t) (square)');
+    %sgtitle('Low dose of E2 - Control functions - u_1(t) (circle), u_2(t) (diamond) , u_3(t) (square)');
 
     subplot(3,2,2)
     h(3)=plot(Tu_treatment(:,i),u2_low_dose_control_TypeII_III(:,i),'b-d','MarkerIndices', 1:50:length(Tu), 'MarkerSize', 6, 'LineWidth',2);
@@ -746,7 +746,18 @@ for jjj=1:1
     ylabel('u_3(t)')
     xlim([24,tf])
     ylim([0,1])
-    sgtitle('Control functions - low dose E2 (0.5mg) (with CAF)','fontsize',18)
+    %sgtitle('Control functions - low dose E2 (0.5mg) (with CAF)','fontsize',18)
+
+    drawnow
+    ax = findall(gcf, 'Type', 'axes', 'Visible', 'on');
+    pos = vertcat(ax.Position);
+    [~, order] = sortrows([-round(pos(:,2),2), round(pos(:,1),2)]);
+    ax = ax(order);
+
+    for k = 1:numel(ax)
+        text(ax(k), -0.14, 1.12, [char('a'+k-1) ')'], ...
+            'Units', 'normalized', 'FontSize', 14, 'FontWeight', 'bold')
+    end
 
     i=1;
     Percentage_change_TypeI = 100*(1/MCF7_with_CAF2_low_dose(end,i))* (MCF7_with_CAF2_low_dose(end,i)-MCF7_with_CAF2_low_dose_control_TypeI(end,i));
@@ -779,7 +790,7 @@ for jjj=1:1
     legend('No treatment','Treatment - Type I','Treatment - Type II',...
         'Treatment - Type III','Treatment - Type I+III', ...
         'Treatment - Type II+III','location', 'northwest',  'FontSize', 14)
-    sgtitle('Optimal treatment - Low dose E2','fontsize',18)
+    %sgtitle('Optimal treatment - Low dose E2','fontsize',18)
     xlabel('t','fontweight','normal','fontsize',18)
     ylabel('T(t)','fontweight','normal','fontsize',18)
     grid on
@@ -894,6 +905,17 @@ for jjj=1:1
             types{i}, J1low(i), J2low(i), Jlow(i), pct_change_low(i));
     end
     fprintf('=============================================================\n\n');
+
+    drawnow
+    ax = findall(gcf, 'Type', 'axes', 'Visible', 'on');
+    pos = vertcat(ax.Position);
+    [~, order] = sortrows([-round(pos(:,2),2), round(pos(:,1),2)]);
+    ax = ax(order);
+
+    for k = 1:numel(ax)
+        text(ax(k), -0.14, 1.08, [char('a'+k-1) ')'], ...
+            'Units', 'normalized', 'FontSize', 14, 'FontWeight', 'bold')
+    end
 end
 end
 
