@@ -139,7 +139,7 @@ for jjj=1:1
 
     [Ju3,P1u3,P2u3]=cost_u3(TxCD,MCF7_with_CAF2_low_dose_control_TypeIII,u3,u3);
 
-    
+
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     %Type I + III
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -213,7 +213,7 @@ for jjj=1:1
         'LabelVerticalAlignment', 'middle', 'LineWidth', 1);
     legend('No treatment','Treatment - Type I','Treatment - Type II','Treatment - Type III','Treatment - Type I+III',...
         'Treatment - Type II+III','location', 'northwest',  'FontSize', 14)
-    sgtitle('Constant treatment - Low dose E2','fontsize',18)
+    %sgtitle('Constant treatment - Low dose E2','fontsize',18)
     xlabel('t','fontweight','normal','fontsize',18)
     ylabel('T(t)','fontweight','normal','fontsize',18)
     grid on
@@ -294,6 +294,16 @@ for jjj=1:1
     fig.PaperSize = [fig_pos(3) fig_pos(4)];
 
 
+    drawnow
+    ax = findall(gcf, 'Type', 'axes', 'Visible', 'on');
+    pos = vertcat(ax.Position);
+    [~, order] = sortrows([-round(pos(:,2),2), round(pos(:,1),2)]);
+    ax = ax(order);
+
+    for k = 1:numel(ax)
+        text(ax(k), -0.14, 1.08, [char('a'+k-1) ')'], ...
+            'Units', 'normalized', 'FontSize', 14, 'FontWeight', 'bold')
+    end
     %%
     % Treatment type in each row
     Jlow = [Ju1; Ju2; Ju3; Ju1u3;Ju2u3];
