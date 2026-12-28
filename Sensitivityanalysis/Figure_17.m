@@ -177,7 +177,8 @@ ylim([0.5 nVars+0.5]);
 
 xlabel('Parameters', 'FontSize',18);
 ylabel('Model variables', 'FontSize',18);
-title(sprintf('Sensitivity analysis via PRCC at time point t = %d', time_points(1)));
+text(-0.12, 1.06, 'a)', 'Units', 'normalized', 'FontSize', 14, 'FontWeight', 'bold')
+%title(sprintf('Sensitivity analysis via PRCC at time point t = %d', time_points(1)));
 
 grid on;
 box on;
@@ -208,8 +209,10 @@ ylim([0.5 nVars+0.5]);
 
 xlabel('Parameters', 'FontSize',18);
 ylabel('Model variables', 'FontSize',18);
-title(sprintf('Sensitivity analysis via PRCC at time point t = %d', time_points(2)));
+text(-0.12, 1.06, 'b)', 'Units', 'normalized', 'FontSize', 14, 'FontWeight', 'bold')
+%title(sprintf('Sensitivity analysis via PRCC at time point t = %d', time_points(2)));
 
 grid on;
 box on;
-
+set(gcf, 'Units', 'centimeters', 'Position', [2 2 30 10])
+exportgraphics(gcf, 'Figure_17.pdf', 'ContentType', 'vector')
