@@ -263,7 +263,7 @@ xline(60, '-.b', 'E2 supply ends', 'LabelOrientation', 'horizontal', ...
     'LabelVerticalAlignment', 'middle', 'LineWidth', 1);
 legend('No treatment','Treatment - Type I','Treatment - Type II','Treatment - Type III','Treatment - Type I+III', 'Treatment - Type II+III','location', 'northwest',  'FontSize', 12)
 %title('T(t)','fontweight','normal','fontsize',18)
-sgtitle('Constant treatment - High dose E2','fontsize',16)
+%sgtitle('Constant treatment - High dose E2','fontsize',16)
 xlabel('t','fontweight','normal','fontsize',16)
 ylabel('T(t)','fontweight','normal','fontsize',16)
 grid on
@@ -294,7 +294,7 @@ xline(Tu_treatment(1,1), '--r', 'Treatment starts', 'LabelOrientation', 'horizon
 xline(60, '-.b', 'E2 supply ends', 'LabelOrientation', 'horizontal', ...
     'LabelVerticalAlignment', 'middle', 'LineWidth', 1);
 legend('No treatment','Treatment - Type I','Treatment - Type II','Treatment - Type III','Treatment - Type I+III', 'Treatment - Type II+III','location', 'northwest',  'FontSize', 10)
-sgtitle('Constant treatment - High dose E2','fontsize',18)
+%sgtitle('Constant treatment - High dose E2','fontsize',18)
 xlabel('t','fontweight','normal','fontsize',18)
 ylabel('T(t)','fontweight','normal','fontsize',18)
 grid on
@@ -374,6 +374,16 @@ fig.PaperPositionMode = 'auto';
 fig_pos = fig.PaperPosition;
 fig.PaperSize = [fig_pos(3) fig_pos(4)];
 
+drawnow
+ax = findall(gcf, 'Type', 'axes', 'Visible', 'on');
+pos = vertcat(ax.Position);
+[~, order] = sortrows([-round(pos(:,2),2), round(pos(:,1),2)]);
+ax = ax(order);
+
+for k = 1:numel(ax)
+    text(ax(k), -0.14, 1.08, [char('a'+k-1) ')'], ...
+        'Units', 'normalized', 'FontSize', 14, 'FontWeight', 'bold')
+end
 end
 
 %Sub-functions to compute J
