@@ -693,7 +693,7 @@ for jjj=1:1
     ylabel('u_1(t), u_3(t)')
     xlim([24,tf])
     ylim([0,1])
-    sgtitle('High dose of E2 - Control functions - u_1(t) (circle), u_2(t) (diamond) , u_3(t) (square)');
+    %sgtitle('High dose of E2 - Control functions - u_1(t) (circle), u_2(t) (diamond) , u_3(t) (square)');
 
     subplot(3,2,2)
     h(3)=plot(Tu_treatment(:,i),u2_high_dose_control_TypeII_III(:,i),'b-d','MarkerIndices', 1:50:length(Tu), 'MarkerSize', 6, 'LineWidth',2);
@@ -729,7 +729,21 @@ for jjj=1:1
     ylabel('u_3(t)')
     xlim([24,tf])
     ylim([0,1])
-    sgtitle('Control functions - High dose E2 (with CAF)','fontsize',18)
+    %sgtitle('Control functions - High dose E2 (with CAF)','fontsize',18)
+
+    drawnow
+    ax = findall(gcf, 'Type', 'axes', 'Visible', 'on');
+    pos = vertcat(ax.Position);
+    [~, order] = sortrows([-round(pos(:,2),2), round(pos(:,1),2)]);
+    ax = ax(order);
+
+    for k = 1:numel(ax)
+        text(ax(k), -0.14, 1.12, [char('a'+k-1) ')'], ...
+            'Units', 'normalized', 'FontSize', 14, 'FontWeight', 'bold')
+    end
+
+    %exportgraphics(gcf, 'Figure_8.pdf', 'ContentType', 'vector')
+
     %%
     %%Treatment
     figure(412)
@@ -753,7 +767,7 @@ for jjj=1:1
     legend('No treatment','Treatment - Type I','Treatment - Type II',...
         'Treatment - Type III','Treatment - Type I+III', ...
         'Treatment - Type II+III','location', 'northwest',  'FontSize', 14)
-    sgtitle('Optimal treatment - High dose E2','fontsize',18)
+    %sgtitle('Optimal treatment - High dose E2','fontsize',18)
     xlabel('t','fontweight','normal','fontsize',18)
     ylabel('T(t)','fontweight','normal','fontsize',18)
     grid on
@@ -832,6 +846,17 @@ for jjj=1:1
     fig.PaperPositionMode = 'auto';
     fig_pos = fig.PaperPosition;
     fig.PaperSize = [fig_pos(3) fig_pos(4)];
+
+    drawnow
+    ax = findall(gcf, 'Type', 'axes', 'Visible', 'on');
+    pos = vertcat(ax.Position);
+    [~, order] = sortrows([-round(pos(:,2),2), round(pos(:,1),2)]);
+    ax = ax(order);
+
+    for k = 1:numel(ax)
+        text(ax(k), -0.14, 1.08, [char('a'+k-1) ')'], ...
+            'Units', 'normalized', 'FontSize', 14, 'FontWeight', 'bold')
+    end
 
     %%
     Percentage_change_TypeI = 100*(1/MCF7_with_CAF2_high_dose(end,1))* (MCF7_with_CAF2_high_dose(end,1)-MCF7_with_CAF2_high_dose_control_TypeI(end,1));
